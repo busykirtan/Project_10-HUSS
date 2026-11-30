@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSS-UI-05 — Live Activity HUD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9CD8EE',
+        'on-primary': '#181C1F',
+        'primary-container': '#D8F0FA',
+        'on-primary-container': '#181C1F',
+        'secondary': '#BCE25C',
+        'on-secondary': '#181C1F',
+        'secondary-container': '#EAF6CC',
+        'on-secondary-container': '#181C1F',
+        'tertiary': '#EB7450',
+        'on-tertiary': '#2F2F2F',
+        'tertiary-container': '#FCE4DC',
+        'on-tertiary-container': '#181C1F',
+        'surface': '#EEF2F5',
+        'on-surface': '#181C1F',
+        'on-surface-variant': '#5C666D',
+        'surface-container-low': '#E5ECF0',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F7FAFC',
+        'surface-container-highest': '#DCE4E9',
+        'nav-surface': '#1E2326',
+        'on-nav-surface': '#FFFFFF',
+        'outline': '#CFD8DE',
+        'outline-variant': '#E2E8EC',
+        'success': '#BCE25C',
+        'on-success': '#181C1F',
+        'warning': '#EB7450',
+        'on-warning': '#2F2F2F',
+        'error': '#D94436',
+        'on-error': '#0B0B0B',
+        'coral': '#EB7450',
+        'purple': '#7C6CE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-container-highest text-on-surface font-body antialiased p-gutter-xs">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface rounded-2xl overflow-hidden px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Mode Switcher -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" aria-label="Back" onclick="navigateTo('workouts')" class="cursor-pointer w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-surface-container flex-1" role="tablist" aria-label="Activity mode">
+        <button id="tab-run" type="button" role="tab" aria-selected="true" onclick="switchMode(&#39;run&#39;)" class="py-gutter-sm px-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm text-center">
+          Outdoor Run
+        </button>
+        <button id="tab-swim" type="button" role="tab" aria-selected="false" onclick="switchMode(&#39;swim&#39;)" class="py-gutter-sm px-gutter-sm rounded-full text-on-surface-variant font-label text-label-sm text-center">
+          Swimming (25m)
+        </button>
+      </div>
+    </header>
+
+    <!-- RUNNING VIEW -->
+    <main id="view-run" class="flex flex-col gap-gutter-lg flex-1">
+      <!-- Clean Light Vector GPS Map -->
+      <div class="relative rounded-2xl bg-surface-container overflow-hidden h-52 flex items-center justify-center">
+        <svg viewBox="0 0 360 200" class="w-full h-full" aria-label="GPS running route map">
+          <path d="M0 40 H360 M0 90 H360 M0 140 H360 M60 0 V200 M140 0 V200 M220 0 V200 M300 0 V200" stroke="#E5ECF0" stroke-width="1.5"></path>
+          <path d="M20 170 L90 120 L150 135 L210 75 L285 60 L325 35" fill="none" stroke="#9CD8EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="90" cy="120" r="10" fill="#FFFFFF" stroke="#181C1F" stroke-width="2"></circle>
+          <text x="90" y="123" text-anchor="middle" fill="#181C1F" font-size="8" font-family="Spline Sans Mono">1k</text>
+          <circle cx="210" cy="75" r="10" fill="#FFFFFF" stroke="#181C1F" stroke-width="2"></circle>
+          <text x="210" y="78" text-anchor="middle" fill="#181C1F" font-size="8" font-family="Spline Sans Mono">2k</text>
+          <circle cx="285" cy="60" r="10" fill="#FFFFFF" stroke="#181C1F" stroke-width="2"></circle>
+          <text x="285" y="63" text-anchor="middle" fill="#181C1F" font-size="8" font-family="Spline Sans Mono">3k</text>
+          <circle cx="325" cy="35" r="7" fill="#BCE25C" stroke="#181C1F" stroke-width="2"></circle>
+        </svg>
+        <span class="absolute top-gutter-md left-gutter-md px-gutter-sm py-gutter-xs rounded-full bg-surface-container font-label text-label-sm text-on-surface flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>GPS Active
+        </span>
+      </div>
+
+      <!-- Giant Numerical HUD -->
+      <section class="flex flex-col items-center text-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">5.42</span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-variant">KM</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md w-full">
+          <div class="rounded-2xl bg-surface-container p-gutter-lg flex flex-col items-center">
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">05:14</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Current Pace /km</span>
+          </div>
+          <div class="rounded-2xl bg-primary p-gutter-lg flex flex-col items-center">
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-primary tabular-nums">05:22</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary/75">Avg Pace /km</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-surface-container-low p-gutter-lg grid grid-cols-3 gap-gutter-sm w-full">
+          <div class="flex flex-col items-center">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">28:15</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Duration</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary"></span>158 BPM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Zone 4 HR</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">168 SPM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Cadence</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dynamic Hydration Alert Pill -->
+      <div class="rounded-full bg-primary-container px-gutter-lg py-gutter-sm flex items-center justify-center gap-gutter-sm text-center">
+        <span class="material-symbols-outlined text-on-primary-container text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Sweat Loss: ~480ml. Dynamic water target updated.</span>
+      </div>
+    </main>
+
+    <!-- SWIMMING VIEW -->
+    <main id="view-swim" class="hidden flex-col gap-gutter-lg flex-1">
+      <div class="rounded-full bg-primary-container px-gutter-lg py-gutter-sm flex items-center justify-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-on-primary-container text-title-md" aria-hidden="true">pool</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container tabular-nums">25 Meter Pool • Water Temp: 27°C</span>
+      </div>
+
+      <section class="rounded-2xl bg-primary p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+        <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary tabular-nums">44 LAPS</span>
+        <span data-design-text-token="title-md" class="font-mono text-title-md text-on-primary/80 tabular-nums">1,100 Meters Total</span>
+      </section>
+
+      <section class="rounded-2xl bg-surface-container p-gutter-xl flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Hydrodynamic Efficiency</span>
+        <div class="flex items-baseline justify-between">
+          <span data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-on-surface tabular-nums">SWOLF: 36</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">Elite</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">18 strokes / 18 sec avg lap</p>
+      </section>
+
+      <section class="rounded-2xl bg-surface-container p-gutter-lg flex items-center justify-between">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Stroke Detection</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Freestyle (85%) • Breaststroke (15%)</span>
+      </section>
+    </main>
+
+    <!-- Bottom Slide to Pause / Stop Lock -->
+    <footer class="pt-gutter-sm">
+      <div class="rounded-full bg-nav-surface p-gutter-xs flex items-center justify-between">
+        <button type="button" class="w-12 h-12 rounded-full bg-tertiary text-surface-container flex items-center justify-center shrink-0" aria-label="Slide to pause or stop">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock_open</span>
+        </button>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-nav-surface uppercase tracking-wider">Slide to Pause / Stop</span>
+        <span class="material-symbols-outlined text-on-nav-surface/70 pr-gutter-md" aria-hidden="true">double_arrow</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function switchMode(mode) {
+      const runView = document.getElementById('view-run');
+      const swimView = document.getElementById('view-swim');
+      const tabRun = document.getElementById('tab-run');
+      const tabSwim = document.getElementById('tab-swim');
+      if (mode === 'run') {
+        runView.classList.remove('hidden');
+        runView.classList.add('flex');
+        swimView.classList.add('hidden');
+        swimView.classList.remove('flex');
+        tabRun.className = 'py-gutter-sm px-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm text-center';
+        tabSwim.className = 'py-gutter-sm px-gutter-sm rounded-full text-on-surface-variant font-label text-label-sm text-center';
+      } else {
+        swimView.classList.remove('hidden');
+        swimView.classList.add('flex');
+        runView.classList.add('hidden');
+        runView.classList.remove('flex');
+        tabSwim.className = 'py-gutter-sm px-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm text-center';
+        tabRun.className = 'py-gutter-sm px-gutter-sm rounded-full text-on-surface-variant font-label text-label-sm text-center';
+      }
+    }
+  </script>
+
+
+  <script>
+    let elapsedSec = 28 * 60 + 15;
+    setInterval(() => {
+      elapsedSec++;
+      const m = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+      const s = String(elapsedSec % 60).padStart(2, '0');
+      const el = document.getElementById('run-timer');
+      if (el) el.textContent = m + ':' + s;
+    }, 1000);
+
+    function finishRun() {
+      if (window.showToast) window.showToast("🏁 5.42km Run Completed! +500ml added to Hydration.");
+      setTimeout(() => navigateTo('hydration'), 800);
+    }
+  </script>
+  <script src="../huss-interactive.js"></script>
+</body></html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSS-UI-01 — Welcome &amp; Biometric Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9CD8EE',
+        'on-primary': '#181C1F',
+        'primary-container': '#D8F0FA',
+        'on-primary-container': '#181C1F',
+        'secondary': '#BCE25C',
+        'on-secondary': '#181C1F',
+        'secondary-container': '#EAF6CC',
+        'on-secondary-container': '#181C1F',
+        'tertiary': '#EB7450',
+        'on-tertiary': '#2F2F2F',
+        'tertiary-container': '#FCE4DC',
+        'on-tertiary-container': '#181C1F',
+        'surface': '#EEF2F5',
+        'on-surface': '#181C1F',
+        'on-surface-variant': '#5C666D',
+        'surface-container-low': '#E5ECF0',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F7FAFC',
+        'surface-container-highest': '#DCE4E9',
+        'nav-surface': '#1E2326',
+        'on-nav-surface': '#FFFFFF',
+        'outline': '#CFD8DE',
+        'outline-variant': '#E2E8EC',
+        'success': '#BCE25C',
+        'on-success': '#181C1F',
+        'warning': '#EB7450',
+        'on-warning': '#2F2F2F',
+        'error': '#D94436',
+        'on-error': '#0B0B0B',
+        'coral': '#EB7450',
+        'purple': '#7C6CE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-container-highest text-on-primary font-body antialiased p-gutter-xs">
+  <div class="min-h-[884px] max-w-md mx-auto bg-primary rounded-2xl overflow-hidden px-page-margin pt-gutter-xl pb-section flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Progress & Headline (Matching Reference Screen 3) -->
+    <header class="flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <span class="h-1 rounded-full bg-on-primary"></span>
+        <span class="h-1 rounded-full bg-surface-container/50"></span>
+        <span class="h-1 rounded-full bg-surface-container/50"></span>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary tabular-nums">1 - 3</span>
+        <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm uppercase tracking-wider">HUSS HUSS HUSS</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-primary tracking-tight">
+          Lock in Your Baseline
+        </h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-primary/80 text-pretty">
+          No fluff, just pure progression. Calibrate your daily targets.
+        </p>
+      </div>
+    </header>
+
+    <!-- Center White Bento Card -->
+    <main class="flex flex-col gap-gutter-md">
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-container p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Weight Input -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Body Weight</span>
+            <div class="inline-flex rounded-full bg-surface-container-low p-gutter-xs" role="group" aria-label="Weight unit">
+              <button type="button" id="unit-kg" onclick="setWeightUnit(&#39;kg&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-nav-surface text-on-nav-surface font-label text-label-sm">kg</button>
+              <button type="button" id="unit-lbs" onclick="setWeightUnit(&#39;lbs&#39;)" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm">lbs</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md rounded-xl bg-surface-container-low px-gutter-lg py-gutter-md">
+            <button type="button" onclick="stepWeight(-0.5)" aria-label="Decrease weight" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+            </button>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span id="weight-val" data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-on-surface tabular-nums">74.5</span>
+              <span id="weight-unit-label" data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">kg</span>
+            </div>
+            <button type="button" onclick="stepWeight(0.5)" aria-label="Increase weight" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+
+          <input id="weight-slider" type="range" min="45" max="140" step="0.5" value="74.5" oninput="syncWeightSlider(this.value)" aria-label="Weight slider" class="w-full accent-nav-surface bg-surface-container-highest h-1.5 rounded-full cursor-pointer">
+        </div>
+
+        <!-- Height Input -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Height</span>
+            <div class="inline-flex rounded-full bg-surface-container-low p-gutter-xs" role="group" aria-label="Height unit">
+              <button type="button" id="unit-cm" onclick="setHeightUnit(&#39;cm&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-nav-surface text-on-nav-surface font-label text-label-sm">cm</button>
+              <button type="button" id="unit-ft" onclick="setHeightUnit(&#39;ft&#39;)" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm">ft-in</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between rounded-xl bg-surface-container-low px-gutter-lg py-gutter-md">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">straighten</span>
+            <span id="height-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">178 cm</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">unfold_more</span>
+          </div>
+        </div>
+
+        <!-- Gender Selector Pills -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Biological Profile</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" onclick="selectGender(this)" class="gender-pill py-gutter-sm px-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-md text-center transition-colors duration-state-change">Male</button>
+            <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" onclick="selectGender(this)" class="gender-pill py-gutter-sm px-gutter-md rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md text-center transition-colors duration-state-change">Female</button>
+            <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" onclick="selectGender(this)" class="gender-pill py-gutter-sm px-gutter-md rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md text-center transition-colors duration-state-change">Other</button>
+          </div>
+        </div>
+
+        <!-- Baseline Daily Water Preview -->
+        <div class="rounded-xl bg-primary-container p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-surface text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Base Hydration Target</span>
+            <span id="water-target" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">2,600 ml/day</span>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Bottom Section (Matching White Pill CTA from Reference Screen 3) -->
+    <footer class="flex flex-col gap-gutter-md">
+      <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded-2xl bg-surface-container/90 cursor-pointer">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-on-surface text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">face</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Secure with Face ID / Biometrics</span>
+        </div>
+        <button id="biometric-toggle" type="button" role="switch" aria-checked="true" onclick="toggleBiometric(this)" class="relative inline-flex items-center justify-end w-12 h-7 rounded-full bg-secondary p-1 shrink-0 transition-colors duration-state-change">
+          <span class="w-5 h-5 rounded-full bg-surface-container"></span>
+        </button>
+      </label>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full py-gutter-lg px-gutter-xl rounded-full bg-surface-container text-on-surface flex items-center justify-center gap-gutter-sm hover:bg-surface-container-high active:scale-95 transition-transform duration-state-change" id="btn-lock-in" onclick="finishOnboarding()">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">LOCK IT IN &amp; START</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </button>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/80 text-center flex items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+        Your data never leaves your private secure enclave.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    let weightKg = 74.5;
+    let weightUnit = 'kg';
+    let heightUnit = 'cm';
+
+    function renderWeight() {
+      const valEl = document.getElementById('weight-val');
+      const unitEl = document.getElementById('weight-unit-label');
+      const waterEl = document.getElementById('water-target');
+      if (weightUnit === 'kg') {
+        valEl.textContent = weightKg.toFixed(1);
+        unitEl.textContent = 'kg';
+      } else {
+        valEl.textContent = (weightKg * 2.20462).toFixed(1);
+        unitEl.textContent = 'lbs';
+      }
+      const baseMl = Math.round((weightKg * 35) / 50) * 50;
+      waterEl.textContent = baseMl.toLocaleString() + ' ml/day';
+    }
+
+    function stepWeight(delta) {
+      weightKg = Math.min(140, Math.max(45, weightKg + delta));
+      document.getElementById('weight-slider').value = weightKg;
+      renderWeight();
+    }
+
+    function syncWeightSlider(val) {
+      weightKg = parseFloat(val);
+      renderWeight();
+    }
+
+    function setWeightUnit(unit) {
+      weightUnit = unit;
+      document.getElementById('unit-kg').className = unit === 'kg'
+        ? 'px-gutter-md py-gutter-xs rounded-full bg-nav-surface text-on-nav-surface font-label text-label-sm'
+        : 'px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm';
+      document.getElementById('unit-lbs').className = unit === 'lbs'
+        ? 'px-gutter-md py-gutter-xs rounded-full bg-nav-surface text-on-nav-surface font-label text-label-sm'
+        : 'px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm';
+      renderWeight();
+    }
+
+    function setHeightUnit(unit) {
+      heightUnit = unit;
+      const hEl = document.getElementById('height-val');
+      document.getElementById('unit-cm').className = unit === 'cm'
+        ? 'px-gutter-md py-gutter-xs rounded-full bg-nav-surface text-on-nav-surface font-label text-label-sm'
+        : 'px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm';
+      document.getElementById('unit-ft').className = unit === 'ft'
+        ? 'px-gutter-md py-gutter-xs rounded-full bg-nav-surface text-on-nav-surface font-label text-label-sm'
+        : 'px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm';
+      hEl.textContent = unit === 'cm' ? '178 cm' : '5 ft 10 in';
+    }
+
+    function selectGender(btn) {
+      document.querySelectorAll('.gender-pill').forEach(el => {
+        el.setAttribute('aria-pressed', 'false');
+        el.className = 'gender-pill py-gutter-sm px-gutter-md rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-md text-center transition-colors duration-state-change';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'gender-pill py-gutter-sm px-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-md text-center transition-colors duration-state-change';
+    }
+
+    function toggleBiometric(btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', String(!checked));
+      if (!checked) {
+        btn.className = 'relative inline-flex items-center justify-end w-12 h-7 rounded-full bg-secondary p-1 shrink-0 transition-colors duration-state-change';
+      } else {
+        btn.className = 'relative inline-flex items-center justify-start w-12 h-7 rounded-full bg-surface-container-highest p-1 shrink-0 transition-colors duration-state-change';
+      }
+    }
+  </script>
+
+
+  <script src="../huss-interactive.js"></script>
+</body></html>

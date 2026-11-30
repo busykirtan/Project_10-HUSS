@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSS-UI-10 — HUSS Wrapped Weekly Sunday Celebration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9CD8EE',
+        'on-primary': '#181C1F',
+        'primary-container': '#D8F0FA',
+        'on-primary-container': '#181C1F',
+        'secondary': '#BCE25C',
+        'on-secondary': '#181C1F',
+        'secondary-container': '#EAF6CC',
+        'on-secondary-container': '#181C1F',
+        'tertiary': '#EB7450',
+        'on-tertiary': '#2F2F2F',
+        'tertiary-container': '#FCE4DC',
+        'on-tertiary-container': '#181C1F',
+        'surface': '#EEF2F5',
+        'on-surface': '#181C1F',
+        'on-surface-variant': '#5C666D',
+        'surface-container-low': '#E5ECF0',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F7FAFC',
+        'surface-container-highest': '#DCE4E9',
+        'nav-surface': '#1E2326',
+        'on-nav-surface': '#FFFFFF',
+        'outline': '#CFD8DE',
+        'outline-variant': '#E2E8EC',
+        'success': '#BCE25C',
+        'on-success': '#181C1F',
+        'warning': '#EB7450',
+        'on-warning': '#2F2F2F',
+        'error': '#D94436',
+        'on-error': '#0B0B0B',
+        'coral': '#EB7450',
+        'purple': '#7C6CE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-container-highest text-on-surface font-body antialiased p-gutter-xs">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface rounded-2xl overflow-hidden px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col justify-between gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header Bar -->
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">HUSS WRAPPED // WEEK 48</span>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-nav-surface text-on-nav-surface font-label text-label-sm">HUSS</span>
+          <button type="button" aria-label="Close" onclick="navigateTo('home')" class="cursor-pointer w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <span data-design-text-token="label-sm" class="self-start px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm uppercase tracking-wider">
+        HUSS HUSS HUSS • YOU SHOWED UP
+      </span>
+    </header>
+
+    <!-- 2. Hero Celebration Bento Cards -->
+    <main class="flex flex-col gap-gutter-md">
+      <!-- Card 1: Tonnage Moved (Sky-Blue Hero Card) -->
+      <section class="rounded-2xl bg-primary p-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary/75 uppercase">Tonnage Moved</span>
+          <span class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-surface text-title-md" aria-hidden="true">fitness_center</span>
+          </span>
+        </div>
+        <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-on-primary tabular-nums">48,250 KG LIFTED THIS WEEK</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/80">
+          Equivalent to 7 African Elephants moved.
+        </p>
+      </section>
+
+      <!-- Card 2: Cardio & Endurance -->
+      <section class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article class="h-full rounded-2xl bg-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-surface text-title-md" aria-hidden="true">directions_run</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface tabular-nums">24.6 KM RAN</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">GPS routes logged</span>
+          </div>
+        </article>
+
+        <article class="h-full rounded-2xl bg-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-surface text-title-md" aria-hidden="true">pool</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface tabular-nums">88 POOL LAPS</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2,200m swam</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Card 3: Hydration Consistency -->
+      <section class="rounded-2xl bg-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface tabular-nums">21.4 LITERS HYDRATED</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">6/7 days</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1 h-4 items-center">
+          <span class="h-full rounded-full bg-primary"></span>
+          <span class="h-full rounded-full bg-primary"></span>
+          <span class="h-full rounded-full bg-primary"></span>
+          <span class="h-full rounded-full bg-primary"></span>
+          <span class="h-full rounded-full bg-primary"></span>
+          <span class="h-full rounded-full bg-primary"></span>
+          <span class="h-full rounded-full bg-surface-container-low"></span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dynamic target smashed 6/7 days</p>
+      </section>
+
+      <!-- Card 4: Rank & Streak Status -->
+      <section class="rounded-2xl bg-secondary p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">UNLOCKED: BEAST MODE LVL 14</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary/80">14-Day Streak Protected</span>
+        </div>
+        <span class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-tertiary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+        </span>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Actions -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-md px-gutter-lg rounded-full bg-nav-surface text-on-nav-surface flex items-center justify-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">SHARE TO INSTAGRAM STORY</span>
+      </button>
+      <button type="button" class="w-full py-gutter-sm px-gutter-lg rounded-full bg-surface-container text-on-surface font-label text-label-md">
+        Save Image to Camera Roll
+      </button>
+    </footer>
+
+  </div>
+
+
+  <script>
+    function shareWrappedStory() {
+      if (navigator.share) {
+        navigator.share({ title: 'HUSS Wrapped', text: 'Crushed 48,250 kg this week on HUSS! #HussHussHuss' });
+      } else {
+        if (window.showToast) window.showToast("📸 HUSS Wrapped Graphic Saved to Clipboard!");
+      }
+    }
+  </script>
+  <script src="../huss-interactive.js"></script>
+</body></html>

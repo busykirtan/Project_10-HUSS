@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSS-UI-06 — Dynamic Hydration &amp; Food Nutrition Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9CD8EE',
+        'on-primary': '#181C1F',
+        'primary-container': '#D8F0FA',
+        'on-primary-container': '#181C1F',
+        'secondary': '#BCE25C',
+        'on-secondary': '#181C1F',
+        'secondary-container': '#EAF6CC',
+        'on-secondary-container': '#181C1F',
+        'tertiary': '#EB7450',
+        'on-tertiary': '#2F2F2F',
+        'tertiary-container': '#FCE4DC',
+        'on-tertiary-container': '#181C1F',
+        'surface': '#EEF2F5',
+        'on-surface': '#181C1F',
+        'on-surface-variant': '#5C666D',
+        'surface-container-low': '#E5ECF0',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F7FAFC',
+        'surface-container-highest': '#DCE4E9',
+        'nav-surface': '#1E2326',
+        'on-nav-surface': '#FFFFFF',
+        'outline': '#CFD8DE',
+        'outline-variant': '#E2E8EC',
+        'success': '#BCE25C',
+        'on-success': '#181C1F',
+        'warning': '#EB7450',
+        'on-warning': '#2F2F2F',
+        'error': '#D94436',
+        'on-error': '#0B0B0B',
+        'coral': '#EB7450',
+        'purple': '#7C6CE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-container-highest text-on-surface font-body antialiased p-gutter-xs">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface rounded-2xl overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Hydration &amp; Diet</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Fueling &amp; Recovery Engine</p>
+      </div>
+      <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container font-label text-label-sm text-on-surface uppercase">HUSS HUSS HUSS</span>
+    </header>
+
+    <!-- Sky-Blue Hero Card: Dynamic Water Intake (Matching Reference Water Card) -->
+    <section class="rounded-2xl bg-primary p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-surface text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Water Intake</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">73% of dynamic goal</span>
+          </div>
+        </div>
+        <span id="hydration-total" data-design-text-token="title-lg" class="font-mono text-title-lg text-on-primary tabular-nums">2,450 / 3,350 ml</span>
+      </div>
+
+      <!-- Segmented Vertical Pill Meter (Lime Green) -->
+      <div class="grid grid-cols-14 gap-1 h-8 items-center" style="grid-template-columns: repeat(14, minmax(0, 1fr));">
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-secondary"></span>
+        <span class="h-full rounded-full bg-surface-container/50"></span>
+        <span class="h-full rounded-full bg-surface-container/50"></span>
+        <span class="h-full rounded-full bg-surface-container/50"></span>
+        <span class="h-full rounded-full bg-surface-container/50"></span>
+      </div>
+
+      <!-- Quick Log Buttons -->
+      <div class="grid grid-cols-3 gap-gutter-sm w-full">
+        <button type="button" onclick="logWater(250)" class="py-gutter-sm px-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm text-center">+250ml Glass</button>
+        <button type="button" onclick="logWater(500)" class="py-gutter-sm px-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm text-center">+500ml Bottle</button>
+        <button type="button" onclick="logWater(750)" class="py-gutter-sm px-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-sm text-center">+750ml Shaker</button>
+      </div>
+
+      <!-- Real-time Formula Breakdown Drawer -->
+      <details class="w-full rounded-xl bg-surface-container/80 p-gutter-md">
+        <summary class="flex items-center justify-between cursor-pointer font-label text-label-md text-on-surface list-none">
+          <span>Real-time Formula Breakdown</span>
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">expand_more</span>
+        </summary>
+        <div class="pt-gutter-md mt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums">
+          <div class="flex justify-between"><span>Base (74.5 kg × 35ml)</span><span class="text-on-surface">2,600 ml</span></div>
+          <div class="flex justify-between"><span>Workout Sweat (5.4km Run)</span><span class="text-on-surface">+500 ml</span></div>
+          <div class="flex justify-between"><span>Weather Heat (31°C Sunny)</span><span class="text-on-surface">+250 ml</span></div>
+          <div class="flex justify-between pt-gutter-xs border-t border-outline-variant font-bold text-on-surface"><span>Total Target</span><span>3,350 ml</span></div>
+        </div>
+      </details>
+
+      <!-- Timed Notification Schedule Pill -->
+      <div class="w-full rounded-xl bg-surface-container px-gutter-md py-gutter-sm flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-tertiary text-title-md shrink-0 mt-0.5" aria-hidden="true">notifications_active</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-balance">
+          🔊 Tap to Test: &#39;Huss Huss Huss! 900ml away from target.&#39;
+        </p>
+      </div>
+    </section>
+
+    <!-- White Card: Daily Nutrition & Macros -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-baseline justify-between gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Daily Nutrition</h2>
+        <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums">580 kcal left</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1,920 kcal / 2,500 kcal target</span>
+        <div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+          <div class="h-full rounded-full bg-secondary w-3/4"></div>
+        </div>
+      </div>
+
+      <!-- Macros -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex justify-between font-mono text-mono-sm tabular-nums">
+            <span class="text-on-surface">Protein</span>
+            <span class="text-on-surface-variant">148g / 180g (82%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+            <div class="h-full rounded-full bg-secondary w-4/5"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex justify-between font-mono text-mono-sm tabular-nums">
+            <span class="text-on-surface">Carbs</span>
+            <span class="text-on-surface-variant">210g / 260g (80%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+            <div class="h-full rounded-full bg-tertiary w-4/5"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex justify-between font-mono text-mono-sm tabular-nums">
+            <span class="text-on-surface">Fats</span>
+            <span class="text-on-surface-variant">52g / 70g (74%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+            <div class="h-full rounded-full bg-primary w-3/4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logged Meals List -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <div class="rounded-xl bg-surface-container-high p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Breakfast</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">3 Whole Eggs, 2 Slices Toast, Black Coffee</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">420 kcal • 28g P</span>
+        </div>
+
+        <div class="rounded-xl bg-surface-container-high p-gutter-md flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcoSgqKeoHqz2ePlYfcwG2OqvopJDYtXpe5gTQPYq2JX9_BUbt-zSqDBQb6lG6jtj2xDdBtl66TncC8we6oi7XmNjXH--mGaKzCrpSpz1IDWXYr8iYH4spdIIiK-JYqqAm8Y9Zhevb2TeqkIr_pNFQHEj7BBC94xtqrZ-uXIhhp3YHRvAqEJ51nm0sev8MlrccL3cE1c6U8Ica5Gb4Z30RCf0lYdtxOvY0WwjpHyowGssnqmXYJW-i_0E" alt="Chicken breast with basmati rice and steamed vegetables" class="w-14 h-14 rounded-lg object-cover shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Post-Workout Lunch</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">200g Chicken Breast, 150g Basmati Rice</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">680 kcal • 54g P</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Row -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" class="py-gutter-sm px-gutter-md rounded-full bg-nav-surface text-on-nav-surface font-label text-label-md flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+          <span>Snap Food</span>
+        </button>
+        <button type="button" class="py-gutter-sm px-gutter-md rounded-full bg-surface-container-low text-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+          <span>Voice Log</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Signature Dark Charcoal Bottom Navigation Dock -->
+  <nav aria-label="Primary navigation" class="sticky bottom-0 z-50 w-full bg-nav-surface px-gutter-xl pt-gutter-md pb-gutter-lg flex items-center justify-between">
+    <svg aria-hidden="true" viewBox="0 0 390 16" preserveAspectRatio="none" class="pointer-events-none absolute -top-[15px] left-0 w-full h-4 text-nav-surface fill-current"><path d="M0 0 C0 12 14 16 36 16 L354 16 C376 16 390 12 390 0 L390 16 L0 16 Z"></path></svg>
+    <a href="../huss_ui_02_home_command_center/code.html" onclick="navigateTo('home'); return false;" aria-label="Home" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">home</span>
+    </a>
+    <a href="../huss_ui_03_my_workouts/code.html" onclick="navigateTo('workouts'); return false;" aria-label="Workouts" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">grid_view</span>
+    </a>
+    <a href="#" onclick="navigateTo('hydration'); return false;" aria-label="Saved" aria-current="page" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">bookmark</span>
+    </a>
+    <a href="../huss_ui_07_fitness_analytics/code.html" onclick="navigateTo('analytics'); return false;" aria-label="Notifications" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">notifications</span>
+    </a>
+    <a href="../huss_ui_13_account_profile/code.html" onclick="navigateTo('account'); return false;" aria-label="Account" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">person</span>
+    </a>
+  </nav>
+  </div>
+
+  <script>
+    let currentHydration = 2450;
+    function logWater(ml) {
+      currentHydration = Math.min(4000, currentHydration + ml);
+      document.getElementById('hydration-total').textContent = currentHydration.toLocaleString() + ' / 3,350 ml';
+    }
+  </script>
+
+
+  <script src="../huss-interactive.js"></script>
+</body></html>

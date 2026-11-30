@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSS-UI-03 — My Workouts &amp; Custom Routine Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+    function filterCategory(btn, cat) {
+      document.querySelectorAll('.cat-pill').forEach(el => {
+        el.className = 'cat-pill shrink-0 py-gutter-xs px-gutter-md rounded-full bg-surface-container text-on-surface-variant font-label text-label-md';
+      });
+      btn.className = 'cat-pill shrink-0 py-gutter-xs px-gutter-md rounded-full bg-secondary text-on-secondary font-label text-label-md';
+      if (window.showToast) window.showToast("Filtered: " + cat);
+    }
+  </script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9CD8EE',
+        'on-primary': '#181C1F',
+        'primary-container': '#D8F0FA',
+        'on-primary-container': '#181C1F',
+        'secondary': '#BCE25C',
+        'on-secondary': '#181C1F',
+        'secondary-container': '#EAF6CC',
+        'on-secondary-container': '#181C1F',
+        'tertiary': '#EB7450',
+        'on-tertiary': '#2F2F2F',
+        'tertiary-container': '#FCE4DC',
+        'on-tertiary-container': '#181C1F',
+        'surface': '#EEF2F5',
+        'on-surface': '#181C1F',
+        'on-surface-variant': '#5C666D',
+        'surface-container-low': '#E5ECF0',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F7FAFC',
+        'surface-container-highest': '#DCE4E9',
+        'nav-surface': '#1E2326',
+        'on-nav-surface': '#FFFFFF',
+        'outline': '#CFD8DE',
+        'outline-variant': '#E2E8EC',
+        'success': '#BCE25C',
+        'on-success': '#181C1F',
+        'warning': '#EB7450',
+        'on-warning': '#2F2F2F',
+        'error': '#D94436',
+        'on-error': '#0B0B0B',
+        'coral': '#EB7450',
+        'purple': '#7C6CE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-container-highest text-on-surface font-body antialiased p-gutter-xs">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface rounded-2xl overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Top Header (Matching Reference Screen 2) -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" aria-label="Back" class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">My Workouts</h1>
+      <button type="button" aria-label="New Routine" class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+      </button>
+    </header>
+
+    <!-- Training Days Week Strip (Matching Reference Screen 2) -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Training Days</h2>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">May</span>
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">chevron_right</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-7 gap-gutter-xs text-center items-center">
+        <div class="flex flex-col items-center gap-gutter-xs"><span class="text-body-sm text-on-surface-variant">Sun</span><span class="w-8 h-8 flex items-center justify-center font-mono text-mono-sm text-on-surface">3</span></div>
+        <div class="flex flex-col items-center gap-gutter-xs"><span class="text-body-sm text-on-surface-variant">Mon</span><span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center font-mono text-mono-sm text-on-primary">4</span></div>
+        <div class="flex flex-col items-center gap-gutter-xs"><span class="text-body-sm text-on-surface-variant">Tue</span><span class="w-8 h-8 flex items-center justify-center font-mono text-mono-sm text-on-surface">5</span></div>
+        <div class="flex flex-col items-center gap-gutter-xs"><span class="text-body-sm text-on-surface-variant">Wed</span><span class="w-8 h-8 flex items-center justify-center font-mono text-mono-sm text-on-surface">6</span></div>
+        <div class="flex flex-col items-center gap-gutter-xs"><span class="text-body-sm text-on-surface-variant">Thu</span><span class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center font-mono text-mono-sm text-on-secondary">7</span></div>
+        <div class="flex flex-col items-center gap-gutter-xs"><span class="text-body-sm text-on-surface-variant">Fri</span><span class="w-8 h-8 flex items-center justify-center font-mono text-mono-sm text-on-surface">8</span></div>
+        <div class="flex flex-col items-center gap-gutter-xs"><span class="text-body-sm text-on-surface-variant">Sat</span><span class="w-8 h-8 flex items-center justify-center font-mono text-mono-sm text-on-surface">9</span></div>
+      </div>
+    </section>
+
+    <!-- Segmented Filter Tabs -->
+    <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="tablist" aria-label="Workout categories">
+      <button type="button" role="tab" aria-selected="true" class="px-gutter-lg py-gutter-sm rounded-full bg-nav-surface text-on-nav-surface font-label text-label-md shrink-0">My Routines</button>
+      <button type="button" role="tab" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container text-on-surface-variant font-label text-label-md shrink-0">Running (GPS)</button>
+      <button type="button" role="tab" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container text-on-surface-variant font-label text-label-md shrink-0">Swimming</button>
+      <button type="button" role="tab" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container text-on-surface-variant font-label text-label-md shrink-0">Sports &amp; HIIT</button>
+    </div>
+
+    <!-- Routine Cards List (Alternating White & Sky-Blue Cards with Lime Checkmarks from Reference Screen 2) -->
+    <main class="flex flex-col gap-gutter-md">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-2xl bg-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Push Heavy Power</h3>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 Exercises • 5,400 kg • 52 min</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-secondary text-title-md" aria-hidden="true">check</span>
+          </span>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Barbell Incline Press, Weighted Dips, Cable Flys, Overhead Tricep Extension.
+        </p>
+        <footer>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-md px-gutter-lg rounded-full bg-nav-surface text-on-nav-surface font-label text-label-lg uppercase" onclick="navigateTo('gym')">Start Routine</button>
+        </footer>
+      </article>
+
+      <!-- Sky-Blue Card (Matching Reference Screen 2's second exercise card) -->
+      <article class="rounded-2xl bg-primary p-gutter-xl flex flex-col gap-gutter-sm">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Pull &amp; Rear Delts</h3>
+          <span class="w-8 h-8 rounded-full bg-surface-container/60 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-primary text-title-md" aria-hidden="true">check</span>
+          </span>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/80">
+          Weighted Pull-ups, Barbell Rows, Lat Pulldown, Facepulls, Incline Curls.
+        </p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary tabular-nums">Last Done: 4 days ago • 6,100 kg</p>
+      </article>
+
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-container p-gutter-xl flex flex-col gap-gutter-sm">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Leg Day &amp; Squat Progression</h3>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">4 Ex</span>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Back Squats, Romanian Deadlifts, Bulgarian Split Squats, Calf Raises.
+        </p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Last Done: 6 days ago • 7,850 kg</p>
+      </article>
+
+      <!-- Quick Launch Activities -->
+      <section class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Quick Launch</h3>
+        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+          <a href="#" onclick="navigateTo('activity'); return false;" class="h-full rounded-2xl bg-surface-container p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <span class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_run</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-title text-label-md text-on-surface">Outdoor Run</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">5.2 km split</span>
+            </div>
+          </a>
+
+          <a href="#" onclick="navigateTo('swim'); return false;" class="h-full rounded-2xl bg-surface-container p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <span class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-on-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">pool</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-title text-label-md text-on-surface">Pool Swim</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">25m pool</span>
+            </div>
+          </a>
+
+          <a href="#" onclick="navigateTo('gym'); return false;" class="h-full rounded-2xl bg-surface-container p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <span class="w-9 h-9 rounded-full bg-tertiary flex items-center justify-center text-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_tennis</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-title text-label-md text-on-surface">Court Sports</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">HR Tracking</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Signature Dark Charcoal Bottom Navigation Dock -->
+  <nav aria-label="Primary navigation" class="sticky bottom-0 z-50 w-full bg-nav-surface px-gutter-xl pt-gutter-md pb-gutter-lg flex items-center justify-between">
+    <svg aria-hidden="true" viewBox="0 0 390 16" preserveAspectRatio="none" class="pointer-events-none absolute -top-[15px] left-0 w-full h-4 text-nav-surface fill-current"><path d="M0 0 C0 12 14 16 36 16 L354 16 C376 16 390 12 390 0 L390 16 L0 16 Z"></path></svg>
+    <a href="../huss_ui_02_home_command_center/code.html" onclick="navigateTo('home'); return false;" aria-label="Home" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">home</span>
+    </a>
+    <a href="#" onclick="navigateTo('workouts'); return false;" aria-label="Workouts" aria-current="page" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">grid_view</span>
+    </a>
+    <a href="../huss_ui_06_hydration_diet/code.html" onclick="navigateTo('hydration'); return false;" aria-label="Saved" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">bookmark</span>
+    </a>
+    <a href="../huss_ui_07_fitness_analytics/code.html" onclick="navigateTo('analytics'); return false;" aria-label="Notifications" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">notifications</span>
+    </a>
+    <a href="../huss_ui_13_account_profile/code.html" onclick="navigateTo('account'); return false;" aria-label="Account" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">person</span>
+    </a>
+  </nav>
+  </div>
+
+
+  <script src="../huss-interactive.js"></script>
+</body></html>

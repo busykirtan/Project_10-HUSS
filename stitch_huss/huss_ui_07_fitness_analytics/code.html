@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSS-UI-07 — Physical Stats &amp; Fitness Improvement Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+    function logWeighInModal() {
+      const val = prompt("Enter today's morning weight (kg):", "74.3");
+      if (val && !isNaN(val)) {
+        if (window.showToast) window.showToast("⚖️ Weight logged: " + val + " kg! Trend updated.");
+      }
+    }
+  </script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9CD8EE',
+        'on-primary': '#181C1F',
+        'primary-container': '#D8F0FA',
+        'on-primary-container': '#181C1F',
+        'secondary': '#BCE25C',
+        'on-secondary': '#181C1F',
+        'secondary-container': '#EAF6CC',
+        'on-secondary-container': '#181C1F',
+        'tertiary': '#EB7450',
+        'on-tertiary': '#2F2F2F',
+        'tertiary-container': '#FCE4DC',
+        'on-tertiary-container': '#181C1F',
+        'surface': '#EEF2F5',
+        'on-surface': '#181C1F',
+        'on-surface-variant': '#5C666D',
+        'surface-container-low': '#E5ECF0',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F7FAFC',
+        'surface-container-highest': '#DCE4E9',
+        'nav-surface': '#1E2326',
+        'on-nav-surface': '#FFFFFF',
+        'outline': '#CFD8DE',
+        'outline-variant': '#E2E8EC',
+        'success': '#BCE25C',
+        'on-success': '#181C1F',
+        'warning': '#EB7450',
+        'on-warning': '#2F2F2F',
+        'error': '#D94436',
+        'on-error': '#0B0B0B',
+        'coral': '#EB7450',
+        'purple': '#7C6CE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-container-highest text-on-surface font-body antialiased p-gutter-xs">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface rounded-2xl overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Header & Timeframe Selector -->
+    <header class="flex flex-col gap-gutter-md">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Fitness Improvement</h1>
+      <div class="grid grid-cols-4 gap-gutter-xs p-gutter-xs rounded-full bg-surface-container" role="tablist" aria-label="Analytics timeframe">
+        <button type="button" role="tab" aria-selected="false" class="py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm">30 Days</button>
+        <button type="button" role="tab" aria-selected="true" class="py-gutter-xs rounded-full bg-nav-surface text-on-nav-surface font-label text-label-sm">90 Days</button>
+        <button type="button" role="tab" aria-selected="false" class="py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm">1 Year</button>
+        <button type="button" role="tab" aria-selected="false" class="py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm">All Time</button>
+      </div>
+    </header>
+
+    <!-- Section 1: Body Stats & Recomposition -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Body Recomposition</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">77.2 kg ➔ 74.4 kg (7d avg)</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-mono text-label-sm tabular-nums">-2.8 kg</span>
+      </div>
+
+      <!-- Bezier Line Chart -->
+      <div class="w-full h-32 rounded-xl bg-surface-container-high p-gutter-sm">
+        <svg viewBox="0 0 320 100" class="w-full h-full" aria-label="Weight trend line chart">
+          <path d="M10 85 H310 M10 50 H310 M10 15 H310" stroke="#E2E8EC" stroke-width="1"></path>
+          <path d="M10 22 C70 28, 120 42, 170 48 C220 56, 260 72, 310 78" fill="none" stroke="#9CD8EE" stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="310" cy="78" r="5" fill="#181C1F"></circle>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm text-center">
+        <div class="rounded-xl bg-surface-container-low p-gutter-sm flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Body Fat</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">14.2% (-1.8)</span>
+        </div>
+        <div class="rounded-xl bg-surface-container-low p-gutter-sm flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Muscle</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">36.8 kg (+0.6)</span>
+        </div>
+        <div class="rounded-xl bg-surface-container-low p-gutter-sm flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Waist</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">82 cm (-3)</span>
+        </div>
+      </div>
+
+      <button type="button" class="w-full py-gutter-sm px-gutter-md rounded-full bg-surface-container-low text-on-surface font-label text-label-md hover:bg-primary transition-colors duration-state-change">
+        + Log New Weigh-In
+      </button>
+    </section>
+
+    <!-- Section 2: Strength Progression Velocity (1RM) -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Strength Velocity</h2>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Bench PR!</span>
+      </div>
+
+      <div class="w-full h-32 rounded-xl bg-surface-container-high p-gutter-sm">
+        <svg viewBox="0 0 320 100" class="w-full h-full" aria-label="1RM progression chart">
+          <path d="M10 85 H310 M10 50 H310 M10 15 H310" stroke="#E2E8EC" stroke-width="1"></path>
+          <path d="M10 42 C90 38, 180 28, 310 16" fill="none" stroke="#EB7450" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M10 62 C90 58, 180 46, 310 34" fill="none" stroke="#9CD8EE" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M10 82 C90 78, 180 68, 310 56" fill="none" stroke="#BCE25C" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs font-mono text-mono-sm tabular-nums">
+        <div class="flex justify-between"><span class="text-on-surface font-semibold">Bench Press</span><span class="text-on-surface-variant">90 ➔ 102.5 kg (+13.8%)</span></div>
+        <div class="flex justify-between"><span class="text-on-surface font-semibold">Back Squat</span><span class="text-on-surface-variant">120 ➔ 135 kg (+15 kg)</span></div>
+        <div class="flex justify-between"><span class="text-on-surface font-semibold">Deadlift</span><span class="text-on-surface-variant">150 ➔ 167.5 kg (+17.5 kg)</span></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Cardio & Hydrodynamic Endurance -->
+    <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+      <article class="h-full rounded-2xl bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary/75 uppercase">5K Best Pace</span>
+        <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-primary tabular-nums">05:02 /km</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/80 tabular-nums">-22s/km @ 155 BPM</span>
+      </article>
+      <article class="h-full rounded-2xl bg-surface-container p-gutter-lg flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">SWOLF Score</span>
+        <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">36</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">-6 pts (+16% eff.)</span>
+      </article>
+    </div>
+
+    <!-- Bottom Composite Rating -->
+    <section class="rounded-full bg-secondary px-gutter-lg py-gutter-md flex items-center justify-center gap-gutter-sm text-center">
+      <span class="material-symbols-outlined text-on-secondary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">military_tech</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary uppercase tracking-wider tabular-nums">HUSS PROGRESS SCORE: 92/100 • ELITE</span>
+    </section>
+
+  </div>
+
+  <!-- Signature Dark Charcoal Bottom Navigation Dock -->
+  <nav aria-label="Primary navigation" class="sticky bottom-0 z-50 w-full bg-nav-surface px-gutter-xl pt-gutter-md pb-gutter-lg flex items-center justify-between">
+    <svg aria-hidden="true" viewBox="0 0 390 16" preserveAspectRatio="none" class="pointer-events-none absolute -top-[15px] left-0 w-full h-4 text-nav-surface fill-current"><path d="M0 0 C0 12 14 16 36 16 L354 16 C376 16 390 12 390 0 L390 16 L0 16 Z"></path></svg>
+    <a href="../huss_ui_02_home_command_center/code.html" onclick="navigateTo('home'); return false;" aria-label="Home" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">home</span>
+    </a>
+    <a href="../huss_ui_03_my_workouts/code.html" onclick="navigateTo('workouts'); return false;" aria-label="Workouts" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">grid_view</span>
+    </a>
+    <a href="../huss_ui_06_hydration_diet/code.html" onclick="navigateTo('hydration'); return false;" aria-label="Saved" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">bookmark</span>
+    </a>
+    <a href="#" onclick="navigateTo('analytics'); return false;" aria-label="Notifications" aria-current="page" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">notifications</span>
+    </a>
+    <a href="../huss_ui_13_account_profile/code.html" onclick="navigateTo('account'); return false;" aria-label="Account" class="w-11 h-11 rounded-full bg-on-nav-surface/10 flex items-center justify-center text-on-nav-surface hover:text-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;" aria-hidden="true">person</span>
+    </a>
+  </nav>
+  </div>
+
+
+  <script src="../huss-interactive.js"></script>
+</body></html>

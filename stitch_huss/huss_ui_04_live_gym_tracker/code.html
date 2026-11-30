@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUSS-UI-04 — Live Gym Workout Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+    let timerSec = 84;
+    let timerInterval = null;
+
+    function startRestCountdown() {
+      clearInterval(timerInterval);
+      const timerDisplay = document.querySelector('aside[aria-label="Rest timer"] .font-mono');
+      timerInterval = setInterval(() => {
+        if (timerSec > 0) {
+          timerSec--;
+          const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+          const s = String(timerSec % 60).padStart(2, '0');
+          if (timerDisplay) timerDisplay.textContent = m + ':' + s;
+        } else {
+          clearInterval(timerInterval);
+          if (window.showToast) window.showToast("🔔 Rest Over! Time for Set 4!");
+          if (window.triggerHaptic) window.triggerHaptic([100, 50, 100]);
+        }
+      }, 1000);
+    }
+
+    function addRestTimer(sec) {
+      timerSec += sec;
+      if (window.showToast) window.showToast("+" + sec + "s Rest Added");
+    }
+
+    function skipRestTimer() {
+      timerSec = 0;
+      clearInterval(timerInterval);
+      const timerDisplay = document.querySelector('aside[aria-label="Rest timer"] .font-mono');
+      if (timerDisplay) timerDisplay.textContent = "00:00";
+      if (window.showToast) window.showToast("Rest Skipped! Ready for next set.");
+    }
+
+    function logSet3() {
+      const btn = document.getElementById('btn-log-set-3');
+      if (btn) {
+        btn.innerHTML = '<span class="material-symbols-outlined text-title-lg">check_circle</span><span>SET 3 COMPLETED!</span>';
+        btn.className = "w-full py-gutter-md px-gutter-lg rounded-full bg-nav-surface text-on-nav-surface font-bold flex items-center justify-center gap-gutter-sm";
+      }
+      if (window.triggerHaptic) window.triggerHaptic([60, 40, 80]);
+      if (window.showToast) window.showToast("🔥 Set 3 Logged: " + setKg + "kg × " + setReps + " reps! Rest timer started.");
+      startRestCountdown();
+    }
+
+    function finishWorkoutModal() {
+      if (window.showToast) window.showToast("🏆 Workout Finished! +400ml Sweat Surcharge added to Hydration!");
+      setTimeout(() => navigateTo('home'), 1000);
+    }
+  </script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9CD8EE',
+        'on-primary': '#181C1F',
+        'primary-container': '#D8F0FA',
+        'on-primary-container': '#181C1F',
+        'secondary': '#BCE25C',
+        'on-secondary': '#181C1F',
+        'secondary-container': '#EAF6CC',
+        'on-secondary-container': '#181C1F',
+        'tertiary': '#EB7450',
+        'on-tertiary': '#2F2F2F',
+        'tertiary-container': '#FCE4DC',
+        'on-tertiary-container': '#181C1F',
+        'surface': '#EEF2F5',
+        'on-surface': '#181C1F',
+        'on-surface-variant': '#5C666D',
+        'surface-container-low': '#E5ECF0',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F7FAFC',
+        'surface-container-highest': '#DCE4E9',
+        'nav-surface': '#1E2326',
+        'on-nav-surface': '#FFFFFF',
+        'outline': '#CFD8DE',
+        'outline-variant': '#E2E8EC',
+        'success': '#BCE25C',
+        'on-success': '#181C1F',
+        'warning': '#EB7450',
+        'on-warning': '#2F2F2F',
+        'error': '#D94436',
+        'on-error': '#0B0B0B',
+        'coral': '#EB7450',
+        'purple': '#7C6CE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-container-highest text-on-surface font-body antialiased p-gutter-xs">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface rounded-2xl overflow-hidden px-page-margin pt-gutter-lg pb-36 flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Live Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" aria-label="Back" onclick="navigateTo('workouts')" class="cursor-pointer w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Upper Body Power</span>
+      <button type="button" onclick="finishWorkoutModal()" class="cursor-pointer px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">
+        Finish
+      </button>
+    </header>
+
+    <!-- 3-Column Summary Pill Card (Matching Reference Screen 2 Distance / Calories / Points) -->
+    <section class="rounded-2xl bg-surface-container-low p-gutter-lg grid grid-cols-3 gap-gutter-sm text-center">
+      <div class="flex flex-col">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Elapsed</span>
+        <span data-design-text-token="mono-lg" class="font-mono text-title-lg text-on-surface tabular-nums">34:12</span>
+      </div>
+      <div class="flex flex-col">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Volume</span>
+        <span data-design-text-token="mono-lg" class="font-mono text-title-lg text-on-surface tabular-nums">3,840 kg</span>
+      </div>
+      <div class="flex flex-col">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Heart Rate</span>
+        <span data-design-text-token="mono-lg" class="font-mono text-title-lg text-on-surface tabular-nums inline-flex items-center justify-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary"></span>138 BPM</span>
+      </div>
+    </section>
+
+    <!-- Active Exercise & Interactive Sets Card -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-container p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Exercise 2 of 5</span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Barbell Incline Bench</h1>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Last week: 82.5 kg × 8 reps</p>
+      </div>
+
+      <div class="grid grid-cols-12 gap-gutter-xs px-gutter-sm text-on-surface-variant font-label text-label-sm uppercase">
+        <span class="col-span-2">SET</span>
+        <span class="col-span-3">PREV</span>
+        <span class="col-span-3 text-center">KG</span>
+        <span class="col-span-2 text-center">REPS</span>
+        <span class="col-span-2 text-right">CHK</span>
+      </div>
+
+      <!-- Set 1 Completed -->
+      <div class="grid grid-cols-12 items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-xl bg-surface-container-high">
+        <span class="col-span-2 font-mono text-mono-md text-on-surface-variant tabular-nums">1</span>
+        <span class="col-span-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">80×10</span>
+        <span class="col-span-3 font-mono text-mono-md text-on-surface text-center tabular-nums">80</span>
+        <span class="col-span-2 font-mono text-mono-md text-on-surface text-center tabular-nums">10</span>
+        <div class="col-span-2 flex justify-end">
+          <span class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Set 2 Completed -->
+      <div class="grid grid-cols-12 items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-xl bg-surface-container-high">
+        <span class="col-span-2 font-mono text-mono-md text-on-surface-variant tabular-nums">2</span>
+        <span class="col-span-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">82.5×8</span>
+        <span class="col-span-3 font-mono text-mono-md text-on-surface text-center tabular-nums">82.5</span>
+        <span class="col-span-2 font-mono text-mono-md text-on-surface text-center tabular-nums">8</span>
+        <div class="col-span-2 flex justify-end">
+          <span class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Set 3 ACTIVE CURRENT SET (Sky-Blue Highlight Card) -->
+      <div class="rounded-2xl bg-primary p-gutter-md flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-12 items-center gap-gutter-xs">
+          <span class="col-span-2 font-mono text-mono-md text-on-primary tabular-nums">3</span>
+          <span class="col-span-3 font-mono text-mono-sm text-on-primary/75 tabular-nums">85×6</span>
+
+          <div class="col-span-3 flex items-center justify-center gap-gutter-xs">
+            <button type="button" onclick="adjustSet(&#39;kg&#39;, -2.5)" aria-label="Decrease weight" class="w-6 h-6 rounded-full bg-surface-container text-on-surface flex items-center justify-center text-body-sm">-</button>
+            <span id="active-kg" class="font-mono text-mono-md text-on-primary tabular-nums">85</span>
+            <button type="button" onclick="adjustSet(&#39;kg&#39;, 2.5)" aria-label="Increase weight" class="w-6 h-6 rounded-full bg-surface-container text-on-surface flex items-center justify-center text-body-sm">+</button>
+          </div>
+
+          <div class="col-span-4 flex items-center justify-end gap-gutter-xs">
+            <button type="button" onclick="adjustSet(&#39;reps&#39;, -1)" aria-label="Decrease reps" class="w-6 h-6 rounded-full bg-surface-container text-on-surface flex items-center justify-center text-body-sm">-</button>
+            <span id="active-reps" class="font-mono text-mono-md text-on-primary tabular-nums">8</span>
+            <button type="button" onclick="adjustSet(&#39;reps&#39;, 1)" aria-label="Increase reps" class="w-6 h-6 rounded-full bg-surface-container text-on-surface flex items-center justify-center text-body-sm">+</button>
+          </div>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full py-gutter-md px-gutter-lg rounded-full bg-surface-container text-on-surface flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">LOG SET 3</span>
+        </button>
+      </div>
+
+      <!-- Set 4 Upcoming -->
+      <div class="grid grid-cols-12 items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-xl bg-surface-container-low">
+        <span class="col-span-2 font-mono text-mono-md text-on-surface-variant tabular-nums">4</span>
+        <span class="col-span-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">85×6</span>
+        <span class="col-span-3 font-mono text-mono-md text-on-surface-variant text-center tabular-nums">85</span>
+        <span class="col-span-2 font-mono text-mono-md text-on-surface-variant text-center tabular-nums">6</span>
+        <div class="col-span-2 flex justify-end">
+          <span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">radio_button_unchecked</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Dark Charcoal Floating Rest Timer Pill -->
+  <aside aria-label="Rest timer" class="fixed bottom-gutter-lg left-1/2 -translate-x-1/2 z-50 w-[calc(100%-40px)] max-w-sm rounded-full bg-nav-surface p-gutter-sm pl-gutter-md flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-md">
+      <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+        <svg viewBox="0 0 56 56" class="w-full h-full -rotate-90">
+          <circle cx="28" cy="28" r="22" fill="none" stroke="#363E44" stroke-width="5"></circle>
+          <circle cx="28" cy="28" r="22" fill="none" stroke="#9CD8EE" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="42"></circle>
+        </svg>
+        <span class="font-mono text-label-sm text-on-nav-surface absolute tabular-nums">01:24</span>
+      </div>
+      <div class="flex flex-col">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-nav-surface">Rest Timer</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-nav-surface/75">Haptic alert ready</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-gutter-xs shrink-0 pr-gutter-xs">
+      <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container/15 text-on-nav-surface font-mono text-label-sm" onclick="addRestTimer(30)">+30s</button>
+      <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" onclick="skipRestTimer()">Skip</button>
+    </div>
+  </aside>
+
+  <script>
+    let setKg = 85;
+    let setReps = 8;
+    function adjustSet(field, delta) {
+      if (field === 'kg') {
+        setKg = Math.max(20, setKg + delta);
+        document.getElementById('active-kg').textContent = setKg;
+      } else {
+        setReps = Math.max(1, setReps + delta);
+        document.getElementById('active-reps').textContent = setReps;
+      }
+    }
+  </script>
+
+
+  <script src="../huss-interactive.js"></script>
+</body></html>
