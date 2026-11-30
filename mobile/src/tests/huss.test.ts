@@ -12,6 +12,8 @@ import { RunningEngine } from '../core/running/runningEngine.ts';
 import { SwimmingEngine, WaterSplashLockController } from '../core/swimming/swimmingEngine.ts';
 import { StatsEngine } from '../core/stats/statsEngine.ts';
 import { NutritionEngine } from '../core/nutrition/nutritionEngine.ts';
+import { LevelingEngine } from '../core/stats/levelingEngine.ts';
+import { AudioEngine } from '../core/audio/audioEngine.ts';
 import { HussStore } from '../storage/storageEngine.ts';
 import type { GeoCoordinate, LoggedGymSet, WeighInRecord } from '../core/types/index.ts';
 
@@ -264,5 +266,79 @@ describe('7. Offline-First State Store & Dynamic Surcharge Integration Tests', (
     const afterDrink = store.getHydration();
     assert.equal(afterDrink.consumedMl, 500);
     assert.equal(afterDrink.logs.length, 1);
+  });
+});
+
+describe('8. Court & Field Sports Engine Tests', () => {
+  it('correctly calculates sweat loss based on duration and intensity multipliers', () => {
+    // 45 min moderate (0.8x)
+    assert.equal(HydrationEngine.calculateSportSweatLossMl(45, 'moderate'), 560);
+    // 45 min high (1.0x)
+    assert.equal(HydrationEngine.calculateSportSweatLossMl(45, 'high'), 700);
+    // 45 min intense (1.25x tournament mode)
+    assert.equal(HydrationEngine.calculateSportSweatLossMl(45, 'intense'), 875);
+    // 90 min football match high intensity
+    assert.equal(HydrationEngine.calculateSportSweatLossMl(90, 'high'), 1400);
+  });
+});
+
+describe('9. RPG Athletic Leveling Engine Tests', () => {
+  it('calculates XP gain accurately across athletic activities', () => {
+    const xp = LevelingEngine.calculateXpGain({
+      gymSetsLogged: 10,       // 500 XP
+      distanceRunKm: 5,        // 500 XP
+      swimLapsCompleted: 20,   // 500 XP
+      waterMlLogged: 1000,     // 80 XP
+      workoutsFinished: 1,     // 150 XP
+      activeStreakDays: 14     // 280 XP
+    });
+    assert.equal(xp, 500 + 500 + 500 + 80 + 150 + 280);
+  });
+
+  it('correctly maps total cumulative XP to levels and rank tiers', () => {
+    // Level 1 Rookie Athlete
+    const lvl1 = LevelingEngine.computeLevelFromTotalXp(250);
+    assert.equal(lvl1.currentLevel, 1);
+    assert.equal(lvl1.rankTier, 'rookie');
+    assert.equal(lvl1.rankTitle, 'Rookie Athlete');
+
+    // Level 10+ Grinder (~45,000 cumulative XP)
+    const lvl11 = LevelingEngine.computeLevelFromTotalXp(45000);
+    assert.ok(lvl11.currentLevel >= 10);
+    assert.equal(lvl11.rankTier, 'grinder');
+    assert.equal(lvl11.rankTitle, 'Grinder');
+
+    // Level 25+ Savage (~300,000 cumulative XP)
+    const lvl25 = LevelingEngine.computeLevelFromTotalXp(300000);
+    assert.ok(lvl25.currentLevel >= 25);
+    assert.equal(lvl25.rankTier, 'savage');
+
+    // Level 50+ HUSS Beast (~1,300,000 cumulative XP)
+    const lvl50 = LevelingEngine.computeLevelFromTotalXp(1300000);
+    assert.ok(lvl50.currentLevel >= 50);
+    assert.equal(lvl50.rankTier, 'beast');
+    assert.equal(lvl50.rankTitle, 'HUSS Beast');
+  });
+});
+
+describe('10. Auditory Engine & Sound Asset Verification Tests', () => {
+  it('generates correct persona vocal quotes for each tone mode', () => {
+    const coachPhrase = AudioEngine.playVocalShoutout('Athlete', 'coach');
+    assert.ok(coachPhrase.includes('Huss! Huss! Huss! Hydrate Athlete!'));
+
+    const drillPhrase = AudioEngine.playVocalShoutout('Athlete', 'drill_sergeant');
+    assert.ok(drillPhrase.includes('DROP THAT WEIGHT'));
+
+    const friendlyPhrase = AudioEngine.playVocalShoutout('Athlete', 'friendly');
+    assert.ok(friendlyPhrase.includes('time to sip some water'));
+
+    const minPhrase = AudioEngine.playVocalShoutout('Athlete', 'minimalist');
+    assert.equal(minPhrase, 'Huss. Hydrate.');
+  });
+
+  it('registers valid physical audio asset file paths', () => {
+    assert.ok(AudioEngine.ASSET_FILES.hussHydrateShoutout.endsWith('.wav'));
+    assert.ok(AudioEngine.ASSET_FILES.restTimerBeep.endsWith('.wav'));
+    assert.ok(AudioEngine.ASSET_FILES.prFanfare.endsWith('.wav'));
   });
 });

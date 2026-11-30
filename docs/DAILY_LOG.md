@@ -37,15 +37,23 @@ This living document tracks daily development milestones, engineering decisions,
 
 2. **Native Mobile Screen Routes (`mobile/app/`):**
    - Built 5 core tab routes: `(tabs)/index.tsx`, `(tabs)/workouts.tsx`, `(tabs)/hydration.tsx`, `(tabs)/analytics.tsx`, `(tabs)/profile.tsx`.
-   - Built 5 dedicated HUD & modal routes: `gym-live.tsx`, `running-hud.tsx`, `swim-tap.tsx`, `sunday-wrapped.tsx`, `rest-shield.tsx`, `vocal-nudges.tsx`, `sensors.tsx`, `onboarding.tsx`.
+   - Built 6 dedicated HUD & modal routes: `gym-live.tsx`, `running-hud.tsx`, `swim-tap.tsx`, `sports-hud.tsx`, `sunday-wrapped.tsx`, `rest-shield.tsx`, `vocal-nudges.tsx`, `sensors.tsx`, `onboarding.tsx`.
+   - **Court Sports HUD (`app/sports-hud.tsx`):** Match timer, intensity multipliers (0.8x, 1.0x, 1.25x), court sprint tracking, and dynamic sweat surcharge integration for Badminton, Tennis, Football, Basketball, and HIIT.
 
-3. **Auditory Nudge System (`mobile/src/core/audio/`):**
-   - `AudioEngine.ts` supporting vocal prompts personalizable across Coach, Drill Sergeant, Friendly, and Minimalist tones.
-   - Rest timer audio countdown ticks (3, 2, 1, GO) and PR celebration fanfare.
-   - Generated high-resolution app icon and splash screen assets in `mobile/assets/`.
+3. **Gamification & RPG Athletic Leveling Engine (`mobile/src/core/stats/levelingEngine.ts`):**
+   - Athletic tier hierarchy: Rookie Athlete (Level 1-9), Grinder (Level 10-24), Savage (Level 25-49), HUSS Beast (Level 50+).
+   - Dynamic XP earn matrix (+50 XP per gym set, +100 XP per km run, +25 XP per swim lap, +20 XP per 250ml water, +150 XP per completed workout).
 
-4. **Testing & Verification:**
-   - Executed test suite (`src/tests/huss.test.ts`): **21 / 21 tests passing (100%)**.
+4. **Auditory Nudge System & Physical Sound Assets (`mobile/assets/sounds/`):**
+   - `AudioEngine.ts` supporting universal vocal prompts personalizable across Coach, Drill Sergeant, Friendly, and Minimalist tones.
+   - Synthesized and bundled 3 real physical 44.1kHz audio assets:
+     * `mobile/assets/sounds/huss_hydrate_shoutout.wav`: High-energy tri-burst *"Huss! Huss! Huss! Hydrate!"* chime.
+     * `mobile/assets/sounds/rest_timer_beep.wav`: Dual-tone countdown tick.
+     * `mobile/assets/sounds/pr_fanfare.wav`: C-E-G-C victory fanfare.
+   - Generated high-resolution branded app icon and splash screen assets in `mobile/assets/`.
+
+5. **Testing & Verification:**
+   - Executed test suite (`src/tests/huss.test.ts`): **26 / 26 tests passing across 10 test suites (100% pass rate)**.
    - Executed TypeScript compiler check (`npx tsc --noEmit`): **0 errors**.
 
 ### 📌 Next Day Focus

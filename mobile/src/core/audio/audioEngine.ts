@@ -4,12 +4,19 @@
  * and PR celebration fanfares.
  */
 
-import { Platform } from 'react-native';
 import { HydrationEngine } from '../hydration/hydrationEngine.ts';
 import type { ToneMode } from '../types/index.ts';
 
+const isWeb = typeof window !== 'undefined';
+
 export class AudioEngine {
   private static isMuted: boolean = false;
+
+  public static readonly ASSET_FILES = {
+    hussHydrateShoutout: './assets/sounds/huss_hydrate_shoutout.wav',
+    restTimerBeep: './assets/sounds/rest_timer_beep.wav',
+    prFanfare: './assets/sounds/pr_fanfare.wav'
+  };
 
   public static setMuted(muted: boolean): void {
     this.isMuted = muted;
@@ -23,7 +30,7 @@ export class AudioEngine {
 
     if (this.isMuted) return phrase;
 
-    if (Platform.OS === 'web' && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (isWeb && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(phrase);
@@ -47,7 +54,7 @@ export class AudioEngine {
   public static playRestCountdownBeep(secondsRemaining: number): void {
     if (this.isMuted) return;
 
-    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+    if (isWeb) {
       try {
         const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
         if (AudioCtx) {
@@ -87,7 +94,7 @@ export class AudioEngine {
   public static playPrFanfare(): void {
     if (this.isMuted) return;
 
-    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+    if (isWeb) {
       try {
         const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
         if (AudioCtx) {

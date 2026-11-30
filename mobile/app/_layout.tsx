@@ -19,6 +19,7 @@ export default function RootLayout() {
         <Stack.Screen name="gym-live" options={{ presentation: 'fullScreenModal' }} />
         <Stack.Screen name="running-hud" options={{ presentation: 'fullScreenModal' }} />
         <Stack.Screen name="swim-tap" options={{ presentation: 'fullScreenModal' }} />
+        <Stack.Screen name="sports-hud" options={{ presentation: 'fullScreenModal' }} />
         <Stack.Screen name="sunday-wrapped" options={{ presentation: 'modal' }} />
         <Stack.Screen name="rest-shield" options={{ presentation: 'card' }} />
         <Stack.Screen name="vocal-nudges" options={{ presentation: 'card' }} />

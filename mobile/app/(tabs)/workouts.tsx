@@ -127,7 +127,7 @@ export default function MyWorkoutsScreen() {
 
             <TouchableOpacity 
               style={styles.quickTile}
-              onPress={() => router.push('/gym-live')}
+              onPress={() => router.push('/sports-hud')}
             >
               <View style={[styles.tileIconCircle, { backgroundColor: '#FCE4DC' }]}>
                 <MaterialIcons name="sports-tennis" size={20} color="#EB7450" />
